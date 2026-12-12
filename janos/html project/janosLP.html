@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ジェイノスサイバネティクス | JANOS CYBERNETICS</title>
+  <!-- Google Fonts & Font Awesome アイコン -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Sans+JP:wght@300;400;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================
+       デザイン基本設定（CSS変数）
+       ========================================== */
+    :root {
+      --bg-dark: #0D1B1A;         /* 深緑・黒鉄色 */
+      --bg-card: #142825;         /* カード背景 */
+      --gold: #D4AF37;            /* 真鍮・ゴールド */
+      --gold-dim: #9E7D25;
+      --orange: #E87A24;          /* ジエンドオレンジ */
+      --orange-hover: #F98D38;
+      --green-light: #26D07C;     /* 維管束エメラルド */
+      --text-main: #F2F5F4;
+      --text-muted: #9BB0AD;
+      --border-brass: 1px solid rgba(212, 175, 55, 0.4);
+      --font-sci: 'Orbitron', 'Noto Sans JP', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 背景グリッド＆植物バイオテクスチャ */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* 共通コンテナ・ボタン */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      font-family: var(--font-sci);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      border: none;
+    }
+
+    .btn-gold {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.2);
+    }
+    .btn-gold:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(232, 122, 36, 0.3);
+    }
+    .btn-orange:hover {
+      background: var(--orange-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(232, 122, 36, 0.6);
+    }
+
+    /* ==========================================
+       ① ヘッダー
+       ========================================== */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(13, 27, 26, 0.95);
+      border-bottom: var(--border-brass);
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: var(--gold);
+      font-size: 1.8rem;
+    }
+
+    .logo-text {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-sci);
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ==========================================
+       ② ヒーローセクション
+       ========================================== */
+    #hero {
+      padding: 80px 0;
+      position: relative;
+      border-bottom: var(--border-brass);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      font-family: var(--font-sci);
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #FFF;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* 簡易ジエンドアバター（仮） */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .avatar-frame {
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--bg-card);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+      position: relative;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 8px;
+    }
+
+    /* ==========================================
+       ③ CEO メッセージ
+       ========================================== */
+    #ceo-message {
+      padding: 70px 0;
+      background: rgba(20, 40, 37, 0.4);
+      border-bottom: var(--border-brass);
+    }
+
+    .message-box {
+      background: var(--bg-card);
+      border: var(--border-brass);
+      border-left: 5px solid var(--gold);
+      padding: 40px;
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .ceo-thumb {
+      text-align: center;
+    }
+
+    .ceo-thumb i {
+      font-size: 4rem;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .ceo-title-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .ceo-name {
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    .message-content h3 {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-family: var(--font-sci);
+    }
+
+    .message-content blockquote {
+      font-size: 1.2rem;
+      font-style: italic;
+      border-left: 3px solid var(--orange);
+      padding-left: 16px;
+      margin-bottom: 16px;
+      color: #FFF;
+    }
+
+    /* ==========================================
+       ④ 主力製品
+       ========================================== */
+    #products {
+      padding: 80px 0;
+      border-bottom: var(--border-brass);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-family: var(--font-sci);
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: var(--border-brass);
+      border-radius: 8px;
+      padding: 24px;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
+      border-color: var(--gold);
+    }
+
+    .product-icon {
+      font-size: 2.5rem;
+      color: var(--orange);
+    }
+
+    .product-card h4 {
+      font-size: 1.25rem;
+      color: #FFF;
+    }
+
+    .product-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      flex-grow: 1;
+    }
+
+    .product-tag {
+      font-size: 0.75rem;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    /* ==========================================
+       ⑤ 数字で見るジェイノス
+       ========================================== */
+    #numbers {
+      padding: 60px 0;
+      background: rgba(13, 27, 26, 0.8);
+      border-bottom: var(--border-brass);
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .num-box .big-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .num-box .label {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin: 8px 0;
+    }
+
+    .num-box .note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       ⑥ 取引規約 / TERMS & POLICY
+       ========================================== */
+    #policy {
+      padding: 70px 0;
+      border-bottom: var(--border-brass);
+    }
+
+    .policy-box {
+      background: rgba(232, 122, 36, 0.05);
+      border: 2px dashed var(--orange);
+      border-radius: 8px;
+      padding: 35px;
+    }
+
+    .policy-title {
+      font-family: var(--font-sci);
+      color: var(--orange);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1rem;
+    }
+
+    .policy-list li i {
+      color: var(--orange);
+      margin-top: 4px;
+    }
+
+    .policy-list strong {
+      color: #FFF;
+    }
+
+    /* ==========================================
+       ⑦ 採用情報
+       ========================================== */
+    #recruit {
+      padding: 80px 0;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, #142825 100%);
+    }
+
+    .recruit-box {
+      max-width: 700px;
+      margin: 0 auto;
+      border: var(--border-brass);
+      background: var(--bg-card);
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .recruit-box h3 {
+      font-size: 1.8rem;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .recruit-box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .recruit-checkbox {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       ⑧ フッター
+       ========================================== */
+    footer {
+      background: #081110;
+      border-top: var(--border-brass);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .partner-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .partner-tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: color 0.3s;
+    }
+    .partner-tag:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* ==========================================
+       レスポンシブ対応
+       ========================================== */
+    @media (max-width: 768px) {
+      .hero-grid, .product-grid, .numbers-grid, .message-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .nav-links { display: none; }
+      .hero-actions { justify-content: center; }
+      .message-box { padding: 20px; }
+      .ceo-thumb { margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ① ヘッダー -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-gear fa-spin" style="animation-duration: 8s;"></i>
+        <span class="logo-text">JANOS CYBERNETICS</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#ceo-message">理念</a></li>
+        <li><a href="#products">主力製品</a></li>
+        <li><a href="#policy">取引規約</a></li>
+        <li><a href="#recruit">採用情報</a></li>
+      </ul>
+      <button class="btn btn-orange" onclick="triggerCashOn()">
+        <i class="fa-solid fa-wallet"></i> 即時決済ポータル
+      </button>
+    </div>
+  </header>
+
+  <!-- ② ヒーローセクション -->
+  <section id="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge"><i class="fa-solid fa-bolt"></i> 医療ポッド基幹部品 惑星シェア独占企業</span>
+        <h1 class="hero-title">
+          すべての歯車に、<br>
+          <span>完璧なる稼働を。</span>
+        </h1>
+        <p class="hero-desc">
+          惑星エラタスの生命維持インフラから超軽量精密支持フレームまで。<br>
+          ジェイノス社は、冷徹な合理と機械技術で未来の稼働を設計します。
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-gold">製品仕様カタログ</a>
+          <button class="btn btn-orange" onclick="signContract()">
+            基本契約書にサインする（返品不可）
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-frame">
+          <!-- ※ 画像がある場合はここにジエンドの画像 0adce7ea.png を配置できます -->
+          <div style="text-align: center; padding: 40px 20px;">
+              <img >
+            <i class="fa-solid fa-user-gear" style="font-size: 5rem; color: var(--gold); margin-bottom: 15px;"></i>
+            <div style="font-family: var(--font-sci); font-weight: bold; color: var(--gold); font-size: 1.4rem;">JANOS CYBERNETICS</div>
+            <div style="font-size: 0.85rem; color: var(--orange); margin-top: 5px;">次期CEO ジエンド・グロピエ・ザ・トス</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 10px;">「お主ら、早く契約書にサインせんか！」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ CEOメッセージ -->
+  <section id="ceo-message">
+    <div class="container">
+      <div class="message-box">
+        <div class="ceo-thumb">
+          <i class="fa-solid fa-user-astronaut"></i>
+          <div class="ceo-title-sub">代表取締役 / 次期CEO</div>
+          <div class="ceo-name">ジエンド</div>
+        </div>
+        <div class="message-content">
+          <h3>一徹の歯車たれ。</h3>
+          <blockquote>
+            「壊れた歯車は取り替えればよい。<br>それこそが最も合理的でクリーンなシステムである」
+          </blockquote>
+          <p style="font-size: 0.95rem; color: var(--text-muted);">
+            感情や感傷という無駄なバグを排し、己に与えられた役割を全うせよ。<br>
+            ジェイノスは、惑星エラタスを支える一徹の歯車たちのために、最高純度の精密機械を供給し続ける。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 主力製品 -->
+  <section id="products">
+    <div class="container">
+      <div class="section-title">
+        <h2>主力製品</h2>
+        <p>OUR PRODUCTS — 惑星全土の稼働を支える基幹技術</p>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-icon"><i class="fa-solid fa-capsules"></i></div>
+          <span class="product-tag">医療インフラ</span>
+          <h4>医療ポッド基幹部品</h4>
+          <p>惑星内の全医療機関が依存する心臓部。規格化された安定供給と高耐久性を誇ります。（※契約違反時は即座に供給停止措置）</p>
+        </div>
+        <div class="product-card">
+          <div class="product-icon"><i class="fa-solid fa-person-running"></i></div>
+          <span class="product-tag">精密サイバネティクス</span>
+          <h4>超軽量・精密支持フレーム</h4>
+          <p>脆い生体組織・維管束を物理的に支える外骨格。立ち枯れや組織摩耗に抗い、しゃんとした立ち姿を保ちます。</p>
+        </div>
+        <div class="product-card">
+          <div class="product-icon"><i class="fa-solid fa-robot"></i></div>
+          <span class="product-tag">環境維持ユニット</span>
+          <h4>自律型環境維持ユニット</h4>
+          <p>『どこでもお掃除くん』シリーズ。24時間稼働で微細な塵埃を完全回収し、清潔なプラント・執務室を維持します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 数字で見るジェイノス -->
+  <section id="numbers">
+    <div class="container numbers-grid">
+      <div class="num-box">
+        <div class="big-num">99.9%</div>
+        <div class="label">基幹部品稼働率</div>
+        <div class="note">残り0.1%は精神論と気合でカバー</div>
+      </div>
+      <div class="num-box">
+        <div class="big-num">0秒</div>
+        <div class="label">与信審査時間</div>
+        <div class="note">ツケ・口約束厳禁、即時キャッシュオンのため</div>
+      </div>
+      <div class="num-box">
+        <div class="big-num">0件</div>
+        <div class="label">人体実験発生件数</div>
+        <div class="note">※当社比・純粋なパワハラのみのクリーンな職場</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 取引規約 / POLICY -->
+  <section id="policy">
+    <div class="container">
+      <div class="policy-box">
+        <div class="policy-title">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>取引規約 / TERMS & POLICY</span>
+        </div>
+        <ul class="policy-list">
+          <li>
+            <i class="fa-solid fa-circle-xmark"></i>
+            <div><strong>ツケ・無担保の口約束は不良債権とみなし即刻排除：</strong> 帳簿を汚す曖昧な負債は一切認めません。対価は原則キャッシュ・オン・デリバリーとします。</div>
+          </li>
+          <li>
+            <i class="fa-solid fa-clock"></i>
+            <div><strong>納期は「昨日」：</strong> タイムラグは損失です。非協力的なサプライチェーンには即時部品供給停止措置を実施します。</div>
+          </li>
+          <li>
+            <i class="fa-solid fa-file-contract"></i>
+            <div><strong>一度署名した契約のキャンセル不可：</strong> 契約は絶対です。壊れた歯車は新しいものに取り替えればよい。</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ 採用情報 -->
+  <section id="recruit">
+    <div class="container">
+      <div class="recruit-box">
+        <h3>次世代の「一徹の歯車」を募集中！</h3>
+        <p>
+          解体される心配も、酸素供給を止められる心配もありません。<br>
+          ジェイノス社で、誇り高き歯車として働きませんか？
+        </p>
+        <div class="recruit-checkbox">
+          <input type="checkbox" id="terms-check">
+          <label for="terms-check">「契約書にサインし、一徹の歯車となることに同意します（逃亡不可）」</label>
+        </div>
+        <button class="btn btn-orange" id="recruit-btn" onclick="applyGear()">
+          契約書にサインして歯車になる
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ フッター -->
+  <footer>
+    <div class="container">
+      <p>© JANOS CYBERNETICS. All rights reserved. 惑星エラタス最高峰機械工学メジャー</p>
+      <div style="margin-top: 12px; color: rgba(212, 175, 55, 0.5);">【提携・連合企業】</div>
+      <div class="partner-grid">
+        <span class="partner-tag">HYPERIAOUT</span>
+        <span class="partner-tag">TIDIOOR</span>
+        <span class="partner-tag">VLADIF</span>
+        <span class="partner-tag">MALIWAND</span>
+        <span class="partner-tag">DAHLNOT</span>
+        <span class="partner-tag">PANGOWHILE</span>
+        <span class="partner-tag">TORGUENULL</span>
+        <span class="partner-tag">ATLADO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ネタギミック用JavaScript -->
+  <script>
+    function triggerCashOn() {
+      alert("【JANOS 即時決済システム】\n\n「ツケで支払う」などの不良債権行為は検出されませんでした。\nキャッシュ・オン・デリバリー（現金即時決済）をご利用いただき、感謝するぞ！");
+    }
+
+    function signContract() {
+      alert("【契約成立】\n\n「契約書にサインしたな！ 返品・キャンセルは一切認めん！\nさあ、さっさと製品仕様書を読みたまえ！」\n── 次期CEO ジエンド");
+    }
+
+    function applyGear() {
+      const checkbox = document.getElementById('terms-check');
+      if (!checkbox.checked) {
+        alert("【エラー】\n\nチェックボックスにチェックを入れんか！\n契約書への署名なしに歯車になれると思うな！");
+      } else {
+        alert("【契約完了】\n\nおめでとう！ お主は今日からジェイノスの『一徹の歯車』である！\n明日の始業は昨日からだ、遅れずに来たまえ！");
+      }
+    }
+
+    // 採用ボタンホバー時のイタズラギミック
+    const recruitBtn = document.getElementById('recruit-btn');
+    recruitBtn.addEventListener('mouseenter', () => {
+      if (document.getElementById('terms-check').checked) {
+        recruitBtn.innerText = "逃げることは許さんぞ！";
+      }
+    });
+    recruitBtn.addEventListener('mouseleave', () => {
+      recruitBtn.innerText = "契約書にサインして歯車になる";
+    });
+  </script>
+</body>
+</html>
